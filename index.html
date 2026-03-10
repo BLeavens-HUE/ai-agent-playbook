@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Agent Playbook — Build Your Own AI Team in a Weekend</title>
+<meta name="description" content="Stop chatting with AI. Start deploying it. Build a team of 9 specialized AI agents this weekend. Based on a real system saving 15+ hours/week.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#1a1a2e;line-height:1.6;background:#f8f9ff}
+.hero{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;padding:60px 20px 80px;text-align:center}
+.hero .badge{display:inline-block;background:rgba(255,255,255,0.15);padding:6px 18px;border-radius:20px;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;border:1px solid rgba(255,255,255,0.2)}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.15;margin-bottom:16px;background:linear-gradient(135deg,#fff,#a8edea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .subtitle{font-size:clamp(16px,2.5vw,22px);color:rgba(255,255,255,0.8);margin-bottom:32px}
+.stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.stat-num{font-size:32px;font-weight:800;color:#a8edea}
+.stat-label{font-size:12px;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px}
+.content{max-width:720px;margin:0 auto;padding:40px 20px}
+.pain h2{font-size:24px;color:#302b63;margin-bottom:16px}
+.pain ul{list-style:none;padding:0}
+.pain li{padding:8px 0 8px 28px;position:relative;font-size:16px}
+.pain li::before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;background:#ff4757;border-radius:50%;opacity:0.8}
+.solution{margin-top:40px}
+.solution h2{font-size:24px;color:#302b63;margin-bottom:16px}
+.feature{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;padding:16px;background:#fff;border-radius:12px;border:1px solid #e8e8f0}
+.feature .icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#302b63,#24243e);color:#a8edea;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex-shrink:0}
+.feature h3{font-size:16px;font-weight:700;color:#1a1a2e;margin-bottom:4px}
+.feature p{font-size:14px;color:#666}
+.social-proof{background:#fff;border:2px solid #a8edea;border-radius:16px;padding:32px;margin:40px 0;text-align:center}
+.social-proof .quote{font-size:18px;font-style:italic;color:#302b63;margin-bottom:12px}
+.social-proof .meta{font-size:14px;color:#888}
+.cta-section{background:linear-gradient(135deg,#0f0c29,#302b63);border-radius:20px;padding:48px 32px;text-align:center;color:#fff;margin:40px 0}
+.cta-section h2{font-size:28px;margin-bottom:12px}
+.cta-section .price{font-size:48px;font-weight:800;color:#a8edea;margin:16px 0}
+.cta-section .price-note{font-size:14px;color:rgba(255,255,255,0.6);margin-bottom:24px}
+.buy-btn{display:inline-block;background:#a8edea;color:#0f0c29;font-size:20px;font-weight:800;padding:16px 48px;border-radius:12px;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s}
+.buy-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(168,237,234,0.4)}
+.guarantee{margin-top:20px;font-size:14px;color:rgba(255,255,255,0.7)}
+.includes{margin:40px 0}
+.includes h2{font-size:24px;color:#302b63;margin-bottom:20px;text-align:center}
+.includes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.include-item{display:flex;gap:12px;padding:12px;background:#fff;border-radius:8px;border:1px solid #e8e8f0}
+.include-item .check{color:#00b894;font-size:20px;font-weight:800;flex-shrink:0}
+.include-item span{font-size:14px}
+.agents{margin:40px 0;text-align:center}
+.agents h2{font-size:24px;color:#302b63;margin-bottom:20px}
+.agent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.agent-card{background:#fff;border:1px solid #e8e8f0;border-radius:12px;padding:16px;text-align:center}
+.agent-card .letter{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#302b63,#24243e);color:#a8edea;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin:0 auto 8px}
+.agent-card .name{font-size:13px;font-weight:700;color:#302b63;text-transform:uppercase;letter-spacing:1px}
+.agent-card .role{font-size:11px;color:#888}
+.faq{margin:40px 0}
+.faq h2{font-size:24px;color:#302b63;margin-bottom:20px}
+.faq-item{background:#fff;border:1px solid #e8e8f0;border-radius:8px;padding:16px 20px;margin-bottom:12px}
+.faq-item h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.faq-item p{font-size:14px;color:#666}
+footer{text-align:center;padding:40px 20px;color:#888;font-size:13px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="badge">Practical Guide + Templates</div>
+  <h1>The AI Agent Playbook</h1>
+  <div class="subtitle">Build Your Own AI Team in a Weekend</div>
+  <div class="stats">
+    <div><div class="stat-num">9</div><div class="stat-label">Agents</div></div>
+    <div><div class="stat-num">15+</div><div class="stat-label">Hrs Saved/Wk</div></div>
+    <div><div class="stat-num">$30</div><div class="stat-label">/Month Cost</div></div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="pain">
+    <h2>Sound familiar?</h2>
+    <ul>
+      <li>You use ChatGPT daily but still drown in repetitive tasks</li>
+      <li>Every AI conversation starts from zero — no memory, no context</li>
+      <li>You know AI could do more but can't figure out HOW to systematize it</li>
+      <li>You need help but can't afford a $2,000/month VA</li>
+      <li>You're the bottleneck in your own business</li>
+    </ul>
+  </div>
+
+  <div class="solution">
+    <h2>What if you had a team instead of a chatbot?</h2>
+    <div class="feature"><div class="icon">1</div><div><h3>The CEO Framework</h3><p>Stop doing $10/hour work. A decision tree for what to handle yourself vs. delegate to agents.</p></div></div>
+    <div class="feature"><div class="icon">2</div><div><h3>Agent Roster Design</h3><p>The 5 roles every solopreneur needs, which AI models to use for each, and how to match specialization to task type.</p></div></div>
+    <div class="feature"><div class="icon">3</div><div><h3>The Perfect Brief</h3><p>Copy-paste templates for giving agents instructions that actually work. No more vague prompts producing vague results.</p></div></div>
+    <div class="feature"><div class="icon">4</div><div><h3>Memory Systems</h3><p>How to make agents remember across sessions. The cold start problem, solved with file-based continuity.</p></div></div>
+    <div class="feature"><div class="icon">5</div><div><h3>Money-Making Workflows</h3><p>Research pipelines, content factories, and overnight builds that run while you sleep.</p></div></div>
+    <div class="feature"><div class="icon">6</div><div><h3>Weekend Setup Plan</h3><p>Saturday: architecture. Sunday: deployment. Monday: your first real workday with an AI team.</p></div></div>
+  </div>
+
+  <div class="social-proof">
+    <div class="quote">"Tasks that used to take 4-6 hours now complete in under 10 minutes."</div>
+    <div class="meta">Based on a real system running 9 specialized AI agents</div>
+  </div>
+
+  <div class="agents">
+    <h2>Built from a Real 9-Agent System</h2>
+    <div class="agent-grid">
+      <div class="agent-card"><div class="letter">S</div><div class="name">Scout</div><div class="role">Research</div></div>
+      <div class="agent-card"><div class="letter">F</div><div class="name">Forge</div><div class="role">Builder</div></div>
+      <div class="agent-card"><div class="letter">M</div><div class="name">Maven</div><div class="role">Strategy</div></div>
+      <div class="agent-card"><div class="letter">A</div><div class="name">Aria</div><div class="role">Content</div></div>
+      <div class="agent-card"><div class="letter">O</div><div class="name">Ops</div><div class="role">Projects</div></div>
+      <div class="agent-card"><div class="letter">W</div><div class="name">Walter</div><div class="role">Orchestrator</div></div>
+    </div>
+  </div>
+
+  <div class="includes">
+    <h2>Everything You Get</h2>
+    <div class="includes-grid">
+      <div class="include-item"><span class="check">+</span><span><strong>Complete Guide</strong> — 8,000+ words, 10 chapters, zero fluff</span></div>
+      <div class="include-item"><span class="check">+</span><span><strong>Agent Brief Template</strong> — Fill-in-the-blank briefing system</span></div>
+      <div class="include-item"><span class="check">+</span><span><strong>Roster Planning Sheet</strong> — Design your agent team</span></div>
+      <div class="include-item"><span class="check">+</span><span><strong>Memory Starter Kit</strong> — Directory structure + file templates</span></div>
+      <div class="include-item"><span class="check">+</span><span><strong>Daily Review Checklist</strong> — 5-minute quality control ritual</span></div>
+      <div class="include-item"><span class="check">+</span><span><strong>Delegation Flowchart</strong> — "Should I delegate this?" decision tree</span></div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <h2>Stop Doing $10/Hour Work</h2>
+    <div class="price">$9.99</div>
+    <div class="price-note">One-time purchase. Instant PDF download.</div>
+    <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=bobbyleavens%40gmail.com&item_name=The+AI+Agent+Playbook&amount=9.99&currency_code=USD&return=https://bleavens-hue.github.io/ai-agent-playbook/thankyou.html&cancel_return=https://bleavens-hue.github.io/ai-agent-playbook/" class="buy-btn">Get the Playbook</a>
+    <div class="guarantee">30-day money-back guarantee. If it doesn't save you 10+ hours in Month 1, email for a full refund.</div>
+  </div>
+
+  <div class="faq">
+    <h2>Questions</h2>
+    <div class="faq-item"><h3>Do I need coding skills?</h3><p>No. This guide covers the framework and workflows. Most AI agent platforms (Claude, ChatGPT, etc.) require zero code.</p></div>
+    <div class="faq-item"><h3>Which AI tools do I need?</h3><p>Any major AI platform works. The principles apply to Claude, ChatGPT, Gemini, and others. You'll learn which models work best for which roles.</p></div>
+    <div class="faq-item"><h3>How long until I see results?</h3><p>Follow the Weekend Setup Plan and you'll have 3 working agents by Monday. Most people save 5+ hours in their first week.</p></div>
+    <div class="faq-item"><h3>Is this just prompt engineering?</h3><p>No. This is a complete delegation system — agent design, memory architecture, workflow automation, and accountability tracking. Prompts are one small piece.</p></div>
+  </div>
+</div>
+
+<footer>
+  <p>The AI Agent Playbook &copy; 2026 | Questions? Email bobby-maven@agentmail.to</p>
+</footer>
+</body>
+</html>
